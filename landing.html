@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oprato - Restaurant Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+        
+        .rtl {
+            direction: rtl;
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">O</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">Oprato</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleLanguage()" class="px-4 py-2 text-sm text-gray-600 hover:text-gray-900">
+                        🌐 <span id="langToggle">العربية</span>
+                    </button>
+                    <button onclick="openApiTest()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🔧 API Test
+                    </button>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        🚀 Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="gradient-bg min-h-screen flex items-center justify-center px-4">
+        <div class="text-center text-white max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6" id="heroTitle">
+                Restaurant Management
+                <br>
+                <span class="text-yellow-300">Made Simple</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl mb-8 opacity-90" id="heroSubtitle">
+                Streamline your restaurant operations with AI-powered manuals, recipes, and analytics
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <!-- Feature 1 -->
+                <div class="glass-effect rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📋</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2" id="feature1Title">Smart Manuals</h3>
+                    <p class="text-sm opacity-80" id="feature1Desc">AI-generated SOPs and training materials</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="glass-effect rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">🍳</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2" id="feature2Title">Recipe Management</h3>
+                    <p class="text-sm opacity-80" id="feature2Desc">Organize and optimize your kitchen recipes</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="glass-effect rounded-xl p-6 text-center">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📊</span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2" id="feature3Title">Analytics</h3>
+                    <p class="text-sm opacity-80" id="feature3Desc">Track performance and insights</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 space-x-4">
+                <button onclick="openApp()" class="bg-white text-gray-900 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-colors">
+                    <span id="startBtn">Start Using Oprato</span>
+                </button>
+                <button onclick="openApiTest()" class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-gray-900 transition-colors">
+                    <span id="testBtn">Test API</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Test Section -->
+    <div id="apiTestSection" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-gray-900">🔧 API Test Dashboard</h2>
+                    <button onclick="closeApiTest()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <!-- Status -->
+                <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                    <p><strong>Status:</strong> <span id="authStatus" class="text-red-600">❌ Not Authenticated</span></p>
+                    <p id="userInfo" class="hidden"><strong>User:</strong> <span id="userName"></span></p>
+                </div>
+
+                <!-- Test Buttons -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <button onclick="testLogin()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-medium transition-colors">
+                        🔐 Test Login
+                    </button>
+                    
+                    <button onclick="testAI()" id="aiBtn" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-3 rounded-lg font-medium transition-colors opacity-50" disabled>
+                        🤖 Test AI
+                    </button>
+                    
+                    <button onclick="testRecipes()" id="recipesBtn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg font-medium transition-colors opacity-50" disabled>
+                        📚 Test Recipes
+                    </button>
+                    
+                    <button onclick="testAnalytics()" id="analyticsBtn" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-3 rounded-lg font-medium transition-colors opacity-50" disabled>
+                        📊 Test Analytics
+                    </button>
+                </div>
+
+                <!-- Results -->
+                <div class="mt-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-lg font-semibold">Test Results</h3>
+                        <button onclick="clearResults()" class="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded text-sm">
+                            Clear
+                        </button>
+                    </div>
+                    <pre id="testResults" class="bg-gray-900 text-green-400 p-4 rounded text-xs overflow-auto max-h-96 font-mono">
+No results yet...
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isLoggedIn = false;
+        let userToken = '';
+        let currentLanguage = 'en';
+
+        // Language translations
+        const translations = {
+            en: {
+                heroTitle: 'Restaurant Management<br><span class="text-yellow-300">Made Simple</span>',
+                heroSubtitle: 'Streamline your restaurant operations with AI-powered manuals, recipes, and analytics',
+                feature1Title: 'Smart Manuals',
+                feature1Desc: 'AI-generated SOPs and training materials',
+                feature2Title: 'Recipe Management',
+                feature2Desc: 'Organize and optimize your kitchen recipes',
+                feature3Title: 'Analytics',
+                feature3Desc: 'Track performance and insights',
+                startBtn: 'Start Using Oprato',
+                testBtn: 'Test API',
+                langToggle: 'العربية'
+            },
+            ar: {
+                heroTitle: 'إدارة المطاعم<br><span class="text-yellow-300">بكل سهولة</span>',
+                heroSubtitle: 'حسّن عمليات مطعمك مع الأدلة والوصفات والتحليلات المدعومة بالذكاء الاصطناعي',
+                feature1Title: 'أدلة ذكية',
+                feature1Desc: 'أدلة العمليات ومواد التدريب المُنتجة بالذكاء الاصطناعي',
+                feature2Title: 'إدارة الوصفات',
+                feature2Desc: 'نظم وحسّن وصفات مطبخك',
+                feature3Title: 'التحليلات',
+                feature3Desc: 'تتبع الأداء والرؤى',
+                startBtn: 'ابدأ باستخدام أوبراتو',
+                testBtn: 'اختبار API',
+                langToggle: 'English'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const isRTL = currentLanguage === 'ar';
+            document.body.className = isRTL ? 'rtl bg-gray-50' : 'bg-gray-50';
+            
+            Object.keys(translations[currentLanguage]).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.innerHTML = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        function openApp() {
+            window.open('http://localhost:5174', '_blank');
+        }
+
+        function openApiTest() {
+            document.getElementById('apiTestSection').classList.remove('hidden');
+        }
+
+        function closeApiTest() {
+            document.getElementById('apiTestSection').classList.add('hidden');
+        }
+
+        function addResult(test, result) {
+            const timestamp = new Date().toLocaleTimeString();
+            const resultText = typeof result === 'object' ? JSON.stringify(result, null, 2) : result;
+            const current = document.getElementById('testResults').textContent;
+            document.getElementById('testResults').textContent = `[${timestamp}] ${test}:\n${resultText}\n\n${current}`;
+        }
+
+        function clearResults() {
+            document.getElementById('testResults').textContent = 'No results yet...';
+        }
+
+        function enableButtons() {
+            ['aiBtn', 'recipesBtn', 'analyticsBtn'].forEach(id => {
+                const btn = document.getElementById(id);
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            });
+        }
+
+        async function testLogin() {
+            try {
+                const response = await fetch('http://localhost:8000/auth.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@oprato.com',
+                        password: 'admin123'
+                    }),
+                });
+
+                const data = await response.json();
+                addResult('Login Test', data);
+
+                if (data.success && data.token) {
+                    isLoggedIn = true;
+                    userToken = data.token;
+                    document.getElementById('authStatus').innerHTML = '✅ Authenticated';
+                    document.getElementById('authStatus').className = 'text-green-600';
+                    document.getElementById('userInfo').classList.remove('hidden');
+                    document.getElementById('userName').textContent = `${data.user.first_name} ${data.user.last_name} (${data.user.email})`;
+                    enableButtons();
+                }
+            } catch (error) {
+                addResult('Login Error', error.message);
+            }
+        }
+
+        async function testAI() {
+            if (!userToken) {
+                addResult('AI Test Error', 'Not logged in');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:8000/ai.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${userToken}`
+                    },
+                    body: JSON.stringify({
+                        action: 'generate_manual',
+                        prompt: 'Create a manual for opening procedures in a restaurant',
+                        language: 'en'
+                    }),
+                });
+
+                const data = await response.json();
+                addResult('AI Manual Generation', data);
+            } catch (error) {
+                addResult('AI Error', error.message);
+            }
+        }
+
+        async function testRecipes() {
+            if (!userToken) {
+                addResult('Recipes Test Error', 'Not logged in');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:8000/recipes.php?limit=3', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${userToken}`
+                    },
+                });
+
+                const data = await response.json();
+                addResult('Recipes Test', data);
+            } catch (error) {
+                addResult('Recipes Error', error.message);
+            }
+        }
+
+        async function testAnalytics() {
+            if (!userToken) {
+                addResult('Analytics Test Error', 'Not logged in');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:8000/analytics.php', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${userToken}`
+                    },
+                });
+
+                const data = await response.json();
+                addResult('Analytics Test', data);
+            } catch (error) {
+                addResult('Analytics Error', error.message);
+            }
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeApiTest();
+            }
+        });
+    </script>
+</body>
+</html>

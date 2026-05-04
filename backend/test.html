@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oprato API Test | اختبار واجهة أوبراتو</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .test-section h3 {
+            color: #555;
+            margin-top: 0;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #5a6fd8;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            background: #fff;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success {
+            border-left-color: #4CAF50;
+            background: #f1f8e9;
+        }
+        .error {
+            border-left-color: #f44336;
+            background: #ffebee;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Oprato API Test Dashboard<br>لوحة اختبار واجهة أوبراتو</h1>
+        
+        <div class="test-section">
+            <h3>🔍 Health Check | فحص الصحة</h3>
+            <button onclick="testHealth()">Test Health Endpoint</button>
+            <div id="healthResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔐 Authentication | المصادقة</h3>
+            <input type="email" id="loginEmail" placeholder="البريد الإلكتروني (admin@oprato.com)" value="admin@oprato.com">
+            <input type="password" id="loginPassword" placeholder="كلمة المرور (admin123)" value="admin123">
+            <br>
+            <button onclick="testLogin()">Login | تسجيل الدخول</button>
+            <button onclick="testCurrentUser()">Get Current User | المستخدم الحالي</button>
+            <div id="authResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🤖 AI Assistant | المساعد الذكي</h3>
+            <input type="text" id="aiPrompt" placeholder="Enter a prompt for manual generation" value="Create a manual for opening procedures in a restaurant">
+            <br>
+            <button onclick="testAIManual()">Generate Manual | إنشاء دليل</button>
+            <button onclick="testAIRecipe()">Generate Recipe | إنشاء وصفة</button>
+            <div id="aiResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📚 Categories | الفئات</h3>
+            <button onclick="testCategories()">Get Categories | الحصول على الفئات</button>
+            <div id="categoriesResult" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Analytics | التحليلات</h3>
+            <button onclick="testAnalytics()">Get Dashboard Analytics | تحليلات لوحة التحكم</button>
+            <div id="analyticsResult" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        let authToken = '';
+
+        function showResult(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            element.textContent = JSON.stringify(data, null, 2);
+            element.className = isError ? 'result error' : 'result success';
+        }
+
+        async function apiCall(endpoint, options = {}) {
+            try {
+                const headers = {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                };
+
+                if (authToken) {
+                    headers.Authorization = `Bearer ${authToken}`;
+                }
+
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    ...options,
+                    headers
+                });
+
+                const data = await response.json();
+                return { success: response.ok, data };
+            } catch (error) {
+                return { success: false, data: { error: error.message } };
+            }
+        }
+
+        async function testHealth() {
+            const result = await apiCall('/health');
+            showResult('healthResult', result.data, !result.success);
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const result = await apiCall('/auth?action=login', {
+                method: 'POST',
+                body: JSON.stringify({ email, password })
+            });
+
+            if (result.success && result.data.data?.token) {
+                authToken = result.data.data.token;
+            }
+
+            showResult('authResult', result.data, !result.success);
+        }
+
+        async function testCurrentUser() {
+            if (!authToken) {
+                showResult('authResult', { error: 'Please login first' }, true);
+                return;
+            }
+
+            const result = await apiCall('/auth?action=me');
+            showResult('authResult', result.data, !result.success);
+        }
+
+        async function testAIManual() {
+            if (!authToken) {
+                showResult('aiResult', { error: 'Please login first' }, true);
+                return;
+            }
+
+            const prompt = document.getElementById('aiPrompt').value;
+            const result = await apiCall('/ai?action=generate-manual', {
+                method: 'POST',
+                body: JSON.stringify({ prompt, language: 'en' })
+            });
+
+            showResult('aiResult', result.data, !result.success);
+        }
+
+        async function testAIRecipe() {
+            if (!authToken) {
+                showResult('aiResult', { error: 'Please login first' }, true);
+                return;
+            }
+
+            const result = await apiCall('/ai?action=generate-recipe', {
+                method: 'POST',
+                body: JSON.stringify({ 
+                    ingredients: ['chicken', 'rice', 'vegetables'], 
+                    cuisine: 'Mediterranean',
+                    language: 'en' 
+                })
+            });
+
+            showResult('aiResult', result.data, !result.success);
+        }
+
+        async function testCategories() {
+            if (!authToken) {
+                showResult('categoriesResult', { error: 'Please login first' }, true);
+                return;
+            }
+
+            const result = await apiCall('/categories');
+            showResult('categoriesResult', result.data, !result.success);
+        }
+
+        async function testAnalytics() {
+            if (!authToken) {
+                showResult('analyticsResult', { error: 'Please login first' }, true);
+                return;
+            }
+
+            const result = await apiCall('/analytics?type=dashboard');
+            showResult('analyticsResult', result.data, !result.success);
+        }
+    </script>
+</body>
+</html>

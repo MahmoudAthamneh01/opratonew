@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', 'Cairo', sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #1a202c;
+  background-color: #f7fafc;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  font-family: 'Cairo', 'Inter', sans-serif;
+}
+
+/* Custom CSS Variables */
+:root {
+  --font-size: 14px;
+  
+  /* Oprato Brand Colors */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #666666;
+  --secondary-foreground: #ffffff;
+  --muted: #e5e5e5;
+  --muted-foreground: #666666;
+  --accent: #4a90e2;
+  --accent-foreground: #ffffff;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #e5e5e5;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --ring: rgba(0, 0, 0, 0.2);
+  --chart-1: #4a90e2;
+  --chart-2: #666666;
+  --chart-3: #000000;
+  --chart-4: #e5e5e5;
+  --chart-5: #b0b0b0;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f8f8f8;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: rgba(0, 0, 0, 0.2);
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #333333;
+  --secondary-foreground: #ffffff;
+  --muted: #2a2a2a;
+  --muted-foreground: #999999;
+  --accent: #4a90e2;
+  --accent-foreground: #ffffff;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: #333333;
+  --input: #2a2a2a;
+  --ring: rgba(255, 255, 255, 0.2);
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #2a2a2a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #333333;
+  --sidebar-ring: rgba(255, 255, 255, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Enhanced text rendering */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Enhanced RTL Support with Arabic Typography */
+  [dir="rtl"] body {
+    font-family: 'Noto Kufi Arabic', 'Cairo', 'Tajawal', 'Noto Sans Arabic', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Enable Arabic ligatures and contextual forms */
+    font-feature-settings: 
+      "liga" 1,      /* Standard ligatures */
+      "clig" 1,      /* Contextual ligatures */
+      "calt" 1,      /* Contextual alternates */
+      "ccmp" 1,      /* Glyph composition/decomposition */
+      "locl" 1,      /* Localized forms */
+      "mark" 1,      /* Mark positioning */
+      "mkmk" 1;      /* Mark-to-mark positioning */
+    /* Arabic-specific font features */
+    font-variant-ligatures: contextual;
+    font-kerning: normal;
+    /* Better text shaping for complex scripts */
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* Arabic number support */
+  [dir="rtl"] .arabic-numbers {
+    font-variant-numeric: normal;
+    font-feature-settings: "lnum" 0, "tnum" 0;
+  }
+
+  /* Improved Arabic text layout */
+  [dir="rtl"] p,
+  [dir="rtl"] span,
+  [dir="rtl"] div {
+    line-height: 1.65; /* Better line spacing for Arabic */
+    word-spacing: 0.1em; /* Improved word spacing */
+  }
+}
+
+/**
+ * Enhanced Oprato Typography System with Arabic Support
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: 2rem; /* 32px */
+      font-weight: var(--font-weight-bold);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.5rem; /* 24px */
+      font-weight: var(--font-weight-bold);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.375rem; /* 22px */
+      font-weight: var(--font-weight-bold);
+      line-height: 1.4;
+    }
+
+    h4 {
+      font-size: 1.125rem; /* 18px */
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 1rem; /* 16px */
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+    }
+
+    label {
+      font-size: 0.875rem; /* 14px */
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    button {
+      font-size: 0.875rem; /* 14px */
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    input {
+      font-size: 0.875rem; /* 14px */
+      font-weight: var(--font-weight-normal);
+      line-height: 1.4;
+    }
+
+    .caption {
+      font-size: 0.75rem; /* 12px */
+      font-weight: var(--font-weight-normal);
+      line-height: 1.4;
+    }
+  }
+
+  /* Enhanced RTL Typography adjustments */
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    letter-spacing: 0;
+    line-height: 1.5; /* Better for Arabic headings */
+    font-weight: 600; /* Slightly lighter for better Arabic rendering */
+  }
+
+  [dir="rtl"] h1 {
+    font-size: 2.125rem; /* Slightly larger for Arabic */
+    line-height: 1.3;
+  }
+
+  [dir="rtl"] p {
+    line-height: 1.75; /* Better line spacing for Arabic paragraphs */
+  }
+
+  /* Arabic number styling */
+  [dir="rtl"] .number {
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    direction: ltr;
+    unicode-bidi: bidi-override;
+  }
+
+  /* Enhanced Arabic text input styling */
+  [dir="rtl"] input,
+  [dir="rtl"] textarea {
+    font-family: 'Noto Kufi Arabic', 'Cairo', 'Tajawal', sans-serif;
+    line-height: 1.6;
+  }
+}
+
+/* Enhanced RTL Layout Utilities */
+@layer utilities {
+  .rtl-flip {
+    transform: scaleX(-1);
+  }
+  
+  .rtl-no-flip {
+    transform: none;
+  }
+
+  /* Directional spacing utilities */
+  .me-auto {
+    margin-inline-end: auto;
+  }
+  
+  .ms-auto {
+    margin-inline-start: auto;
+  }
+  
+  .pe-4 {
+    padding-inline-end: 1rem;
+  }
+  
+  .ps-4 {
+    padding-inline-start: 1rem;
+  }
+  
+  .border-e {
+    border-inline-end-width: 1px;
+  }
+  
+  .border-s {
+    border-inline-start-width: 1px;
+  }
+
+  /* Enhanced RTL specific classes */
+  [dir="rtl"] .rtl\:text-right {
+    text-align: right;
+  }
+  
+  [dir="rtl"] .rtl\:text-left {
+    text-align: left;
+  }
+  
+  [dir="rtl"] .rtl\:flex-row-reverse {
+    flex-direction: row-reverse;
+  }
+  
+  [dir="rtl"] .rtl\:space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1;
+  }
+
+  /* Icon transformations for RTL */
+  [dir="rtl"] .rtl-flip-icon {
+    transform: scaleX(-1);
+  }
+
+  /* Arabic text alignment utilities */
+  [dir="rtl"] .rtl\:text-justify {
+    text-align: justify;
+  }
+
+  /* Number direction override for Arabic */
+  [dir="rtl"] .ltr-numbers {
+    direction: ltr;
+    unicode-bidi: bidi-override;
+    display: inline-block;
+  }
+
+  /* Enhanced table RTL support */
+  [dir="rtl"] table {
+    text-align: right;
+  }
+
+  [dir="rtl"] th,
+  [dir="rtl"] td {
+    text-align: right;
+  }
+
+  [dir="rtl"] th:first-child,
+  [dir="rtl"] td:first-child {
+    text-align: right;
+  }
+
+  [dir="rtl"] th:last-child,
+  [dir="rtl"] td:last-child {
+    text-align: left;
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Enhanced RTL behavior for layout */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .flex {
+  direction: rtl;
+}
+
+[dir="rtl"] .grid {
+  direction: rtl;
+}
+
+/* Enhanced Arabic form control styling */
+[dir="rtl"] input[type="search"]::-webkit-search-cancel-button {
+  left: 0;
+  right: auto;
+}
+
+[dir="rtl"] input[type="number"] {
+  direction: ltr;
+  text-align: right;
+}
+
+[dir="rtl"] select {
+  padding-left: 2.5rem;
+  padding-right: 0.75rem;
+  background-position: left 0.5rem center;
+}
+
+/* Enhanced scrollbar for RTL */
+[dir="rtl"] ::-webkit-scrollbar {
+  width: 6px;
+}
+
+[dir="rtl"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[dir="rtl"] ::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+[dir="rtl"] ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Improved Arabic font rendering on different displays */
+@media screen and (-webkit-min-device-pixel-ratio: 2), 
+       screen and (min-resolution: 192dpi) {
+  [dir="rtl"] body {
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+}
+
+/* Enhanced focus states for RTL */
+[dir="rtl"] *:focus {
+  outline-offset: 2px;
+}
+
+/* Better Arabic text selection */
+[dir="rtl"] ::selection {
+  background: rgba(74, 144, 226, 0.2);
+  color: inherit;
+}
+
+[dir="rtl"] ::-moz-selection {
+  background: rgba(74, 144, 226, 0.2);
+  color: inherit;
+}
